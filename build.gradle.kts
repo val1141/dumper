@@ -9,11 +9,24 @@ version = "1.0.1"
 
 repositories {
     mavenCentral()
+
+    ivy("https://download.jetbrains.com/idea") {
+        name = "JetBrainsIdeaWinZip"
+        patternLayout {
+            artifact("[artifact]-[revision].[classifier].[ext]")
+        }
+        metadataSources {
+            artifact()
+        }
+        content {
+            includeModule("idea", "ideaIC")
+        }
+    }
+
     intellijPlatform {
         defaultRepositories()
     }
 }
-
 // Configure IntelliJ Platform Gradle Plugin
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
 dependencies {
